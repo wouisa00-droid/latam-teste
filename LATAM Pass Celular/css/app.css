@@ -1,0 +1,191 @@
+@font-face {
+  font-family: Poppins;
+  src: url("../assets/fontes/poppins_regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url("../assets/fontes/poppins_semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Poppins, system-ui, sans-serif;
+  background: #140846;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.tela {
+  --proporcao: 0.4615;
+  --altura-util: calc(
+    100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
+  position: relative;
+  width: min(100%, calc(100vh * var(--proporcao)));
+  width: min(100%, calc(var(--altura-util) * var(--proporcao)));
+  aspect-ratio: var(--proporcao);
+  background: #fff;
+}
+
+.captura,
+.acoes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.captura {
+  display: block;
+  object-fit: contain;
+}
+
+.acoes {
+  pointer-events: none;
+}
+
+.alvo {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--largura);
+  height: var(--altura);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.alvo:focus-visible,
+.ouvir:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+  box-shadow: 0 0 0 3px #ee1750;
+}
+
+.alvo:active {
+  box-shadow: inset 0 0 0 2px #ee1750;
+}
+
+.ouvir,
+.mensagem-audio {
+  position: absolute;
+  right: 12px;
+  bottom: 8%;
+  z-index: 1;
+  border: 1px solid #fff;
+  border-radius: 18px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #2a0087;
+  font: 600 13px/1.3 Poppins, system-ui, sans-serif;
+}
+
+.ouvir {
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mensagem-audio {
+  left: 12px;
+  margin: 0;
+}
+
+.status,
+noscript {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+.apenas-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.abertura {
+  width: min(100%, 390px);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.abertura h1 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 9vw, 44px);
+}
+
+.abertura button {
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 24px;
+  color: #fff;
+  background: #c90040;
+  font: 600 16px/1.3 Poppins, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.abertura button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.entrada-app {
+  animation: abrir-app 320ms ease-out both;
+}
+
+@keyframes abrir-app {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tela[data-etapa="abrir-menu"] .alvo {
+  box-shadow: inset 0 0 0 2px #ee1750, 0 0 0 2px #fff;
+  animation: realcar-menu 850ms ease-out 320ms 2;
+}
+
+@keyframes realcar-menu {
+  from { outline: 3px solid #ee1750; outline-offset: 2px; }
+  to { outline: 3px solid transparent; outline-offset: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada-app,
+  .tela[data-etapa="abrir-menu"] .alvo {
+    animation: none;
+  }
+}

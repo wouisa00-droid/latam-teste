@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="LATAM_PASS_WALLET_CELULAR" version="1.0" xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 schemas/imscp_v1p1.xsd http://www.adlnet.org/xsd/adlcp_v1p3 schemas/adlcp_v1p3.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+  </metadata>
+  <organizations default="ORG_LATAM_PASS">
+    <organization identifier="ORG_LATAM_PASS" structure="hierarchical">
+      <title>LATAM Pass | Piloto da Wallet para celular</title>
+      <item identifier="ITEM_WALLET_CELULAR" identifierref="SCO_WALLET_CELULAR">
+        <title>Consultar saldo da LATAM Wallet</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="SCO_WALLET_CELULAR" type="webcontent" href="index.html" adlcp:scormType="sco">
+      <file href="assets/audio/wallet/01_abrir_menu.mp3"/>
+      <file href="assets/audio/wallet/02_formas_de_pagamento.mp3"/>
+      <file href="assets/audio/wallet/03_abrir_latam_wallet.mp3"/>
+      <file href="assets/audio/wallet/04_consultar_saldo_wallet.mp3"/>
+      <file href="assets/config/piloto_wallet_mobile.json"/>
+      <file href="assets/fontes/OFL_Poppins.txt"/>
+      <file href="assets/fontes/poppins_bold.woff2"/>
+      <file href="assets/fontes/poppins_regular.woff2"/>
+      <file href="assets/fontes/poppins_semibold.woff2"/>
+      <file href="assets/img/wallet/01_tela_inicial_autenticada.png"/>
+      <file href="assets/img/wallet/02_menu_latam_pass.png"/>
+      <file href="assets/img/wallet/03_formas_de_pagamento.png"/>
+      <file href="assets/img/wallet/04_saldo_wallet.png"/>
+      <file href="css/app.css"/>
+      <file href="index.html"/>
+      <file href="js/app.js"/>
+      <file href="js/scorm.js"/>
+    </resource>
+  </resources>
+</manifest>

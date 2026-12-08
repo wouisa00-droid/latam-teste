@@ -1,0 +1,161 @@
+{
+  "versao": 1,
+  "projeto": "Simulador LATAM Pass",
+  "modo": "celular",
+  "orientacao": "retrato",
+  "etapaInicial": "abrir-menu",
+  "interface": "tela do aplicativo simulado",
+  "demonstracao": {
+    "moeda": "BRL",
+    "saldoTotal": 125,
+    "sacavel": 0,
+    "naoSacavel": 125,
+    "dadosFicticios": true
+  },
+  "player": {
+    "volumeMinimoPercentual": 10,
+    "volumeMaximoPercentual": 100,
+    "volumeInicialPercentual": 100,
+    "origemDoAudio": "narração da etapa"
+  },
+  "fontes": [
+    {
+      "familia": "Poppins",
+      "peso": 400,
+      "estilo": "normal",
+      "arquivo": "assets/fontes/poppins_regular.woff2"
+    },
+    {
+      "familia": "Poppins",
+      "peso": 600,
+      "estilo": "normal",
+      "arquivo": "assets/fontes/poppins_semibold.woff2"
+    },
+    {
+      "familia": "Poppins",
+      "peso": 700,
+      "estilo": "normal",
+      "arquivo": "assets/fontes/poppins_bold.woff2"
+    }
+  ],
+  "licencaFontes": "assets/fontes/OFL_Poppins.txt",
+  "etapasWallet": [
+    {
+      "id": "abrir-menu",
+      "titulo": "Abra o menu",
+      "tela": "assets/img/wallet/01_tela_inicial_autenticada.png",
+      "audio": "assets/audio/wallet/01_abrir_menu.mp3",
+      "narracao": "Na tela inicial, toque nos três tracinhos no canto superior.",
+      "descricaoDaTela": "Na tela inicial, toque no ícone de três traços no canto superior direito.",
+      "dimensoesDaImagem": {
+        "largura": 392,
+        "altura": 850
+      },
+      "acoes": [
+        {
+          "rotulo": "Abrir o menu",
+          "destino": "formas-de-pagamento",
+          "areaPercentual": {
+            "x": 86.5248,
+            "y": 5.2339,
+            "largura": 10.2837,
+            "altura": 4.7432
+          }
+        }
+      ]
+    },
+    {
+      "id": "formas-de-pagamento",
+      "titulo": "Formas de pagamento",
+      "tela": "assets/img/wallet/02_menu_latam_pass.png",
+      "audio": "assets/audio/wallet/02_formas_de_pagamento.mp3",
+      "narracao": "No menu, toque em Formas de Pagamento.",
+      "descricaoDaTela": "No menu, toque em Formas de pagamento.",
+      "dimensoesDaImagem": {
+        "largura": 1080,
+        "altura": 2340
+      },
+      "acoes": [
+        {
+          "rotulo": "Abrir Formas de pagamento",
+          "destino": "abrir-wallet",
+          "areaPercentual": {
+            "x": 2.8369,
+            "y": 22.5711,
+            "largura": 94.6809,
+            "altura": 6.7059
+          }
+        },
+        {
+          "rotulo": "Fechar menu",
+          "destino": "abrir-menu",
+          "areaPercentual": {
+            "x": 87.5,
+            "y": 3.8,
+            "largura": 12.5,
+            "altura": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrir-wallet",
+      "titulo": "Abra a LATAM Wallet",
+      "tela": "assets/img/wallet/03_formas_de_pagamento.png",
+      "audio": "assets/audio/wallet/03_abrir_latam_wallet.mp3",
+      "narracao": "Agora, toque em LATAM Wallet.",
+      "descricaoDaTela": "Em Formas de pagamento, toque em LATAM Wallet.",
+      "dimensoesDaImagem": {
+        "largura": 1080,
+        "altura": 2340
+      },
+      "acoes": [
+        {
+          "rotulo": "Abrir LATAM Wallet",
+          "destino": "saldo-total",
+          "areaPercentual": {
+            "x": 2.8369,
+            "y": 11.7763,
+            "largura": 94.6809,
+            "altura": 6.5424
+          }
+        },
+        {
+          "rotulo": "Voltar ao menu",
+          "destino": "formas-de-pagamento",
+          "areaPercentual": {
+            "x": 0,
+            "y": 5.2,
+            "largura": 12.5,
+            "altura": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "saldo-total",
+      "titulo": "Confira o saldo total",
+      "tela": "assets/img/wallet/04_saldo_wallet.png",
+      "audio": "assets/audio/wallet/04_consultar_saldo_wallet.mp3",
+      "narracao": "Pronto! O saldo da sua LATAM Wallet aparece nesta tela.",
+      "descricaoDaTela": "Localize Saldo Total na tela da LATAM Wallet.",
+      "dimensoesDaImagem": {
+        "largura": 1080,
+        "altura": 2340
+      },
+      "acoes": [
+        {
+          "rotulo": "Voltar a Formas de pagamento",
+          "destino": "abrir-wallet",
+          "areaPercentual": {
+            "x": 0,
+            "y": 5.2,
+            "largura": 12.5,
+            "altura": 8.0
+          }
+        }
+      ],
+      "saldoVisivel": true
+    }
+  ]
+}
